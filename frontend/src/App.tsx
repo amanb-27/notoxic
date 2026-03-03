@@ -9,6 +9,8 @@ import ResetPassword from "./pages/ResetPassword";
 import VerifyResetOtp from "./pages/VerifyResetOtp";
 import DashboardPage from "./pages/DashboardPage";
 import ProtectedRoute from "./utils/ProtectedRoute";
+import ApiKeysPage from "./pages/ApiKeysPage";
+import ChangePassword from "./pages/ChangePassword";
 
 function App() {
   const location = useLocation();
@@ -78,15 +80,23 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route 
+        path="/api-keys"
+        element={
+          <ProtectedRoute>
+            <ApiKeysPage/>
+          </ProtectedRoute>
+        }/>
         
-        {/* <Route
+        <Route
           path="/change-password"
           element={
             <ProtectedRoute>
               <ChangePassword />
             </ProtectedRoute>
           }
-        /> */}
+        />
 
         {/* <Route
           path="/buy-credits"

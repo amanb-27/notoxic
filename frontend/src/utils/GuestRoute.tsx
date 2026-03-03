@@ -7,7 +7,7 @@ const GuestRoute = ({ children }: { children: ReactNode }) => {
 
   if (auth.isLoading) return null;
 
-  return auth.isLoggedIn ? <Navigate to="/home" replace /> : children;
+  return auth.isLoggedIn ? <Navigate to="/dashboard" replace /> : children;
 };
 
 export default GuestRoute;

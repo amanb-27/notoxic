@@ -64,7 +64,7 @@ export default function MenuDrawer({ open, onClose, onLogoutClick }: Props) {
         `}
       >
         {/* HEADER */}
-        <div className="flex items-center justify-between px-5 h-16 border-b bg-linear-to-r from-pink-50 to-rose-50">
+        <div className="flex items-center justify-between px-5 h-16 border-b bg-linear-to-r from-blue-50 to-black-50">
           <h3 className="font-bold text-lg text-pink-600">Menu</h3>
 
           <button
@@ -107,7 +107,7 @@ export default function MenuDrawer({ open, onClose, onLogoutClick }: Props) {
 
         {/* FOOTER */}
         <div className="absolute bottom-4 w-full text-center text-xs text-gray-400">
-          Made with ❤️ for secret lovers
+          Made with NoToxic
         </div>
       </aside>
     </div>

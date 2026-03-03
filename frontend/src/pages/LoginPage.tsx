@@ -60,7 +60,7 @@ export default function Login() {
       auth.setIsLoggedIn(true);
       setEmail("");
       setPassword("");
-      navigate("/complete-account");
+      navigate("/dashboard");
     } catch (err: unknown) {
       if (err instanceof DOMException && err.name === "AbortError") {
         setError("Request timed out. Try again.");
