@@ -1,4 +1,4 @@
-import ApiKey from "../models/ApiKey.js";
+import ApiKey from "../models/apikeyModel.js";
 import { generateApiKey, hashApiKey } from "../utils/apiKey.js";
 
 /**
@@ -34,7 +34,7 @@ export const createApiKey = async (req, res) => {
     const keyHash = hashApiKey(rawKey);
 
     const apiKey = await ApiKey.create({
-      user: req.user.id,
+      userId: req.user.userId,
       name: req.body.name || "Default Key",
       keyHash,
       prefix: rawKey.substring(0, 12),
@@ -136,7 +136,7 @@ export const toggleApiKeyStatus = async (req, res) => {
 export const listApiKeys = async (req, res) => {
   try {
     const userId = req.user.userId;
-    const keys = await ApiKey.find({ user: userId }).select(
+    const keys = await ApiKey.find({ userId: userId }).select(
       "name prefix isActive usageCount createdAt",
     );
 

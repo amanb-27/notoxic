@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import { configDotenv } from "dotenv";
-import userRouter from "./routes/userRoute.js";
+import userRouter from "./routes/userRoutes.js";
 import apiKeyRouter from "./routes/apiKeyRoutes.js";
 configDotenv();
 const app = express();
