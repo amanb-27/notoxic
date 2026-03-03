@@ -540,8 +540,6 @@ export const completeAccount = async (req, res) => {
       });
     }
 
-    // STEP 14 — Create api key
-
     // STEP 15 — Delete OTP session
     await OTP.deleteOne({ _id: record._id });
 

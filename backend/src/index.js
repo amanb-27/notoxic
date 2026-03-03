@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import { configDotenv } from "dotenv";
 import userRouter from "./routes/userRoute.js";
+import apiKeyRouter from "./routes/apiKeyRoutes.js";
 configDotenv();
 const app = express();
 const PORT = process.env.PORT || 5555;
@@ -28,6 +29,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/users", userRouter);
+app.use("/api/keys", apiKeyRouter);
 
 mongoose
   .connect(process.env.MONGODB_URI)
