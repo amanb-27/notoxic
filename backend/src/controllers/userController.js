@@ -53,7 +53,7 @@ export const verifyEmail = async (req, res) => {
           expiresAt: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
         },
       },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: "after" },
     );
 
     // STEP 5️⃣ If IP is blocked → reject
@@ -137,7 +137,7 @@ export const verifyEmail = async (req, res) => {
         },
         $inc: { resendCount: 1 },
       },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: "after" },
     );
 
     // STEP 1️⃣3️⃣ Send email
@@ -540,10 +540,12 @@ export const completeAccount = async (req, res) => {
       });
     }
 
-    // STEP 14 — Delete OTP session
+    // STEP 14 — Create api key
+
+    // STEP 15 — Delete OTP session
     await OTP.deleteOne({ _id: record._id });
 
-    // STEP 15 — Success response
+    // STEP 16 — Success response
     return res.status(200).json({
       success: true,
       message: "Account created successfully",
@@ -1022,7 +1024,7 @@ export const changePassword = async (req, res) => {
     // ✅ Check old password
     const isOldPasswordCorrect = await bcrypt.compare(
       oldPassword,
-      user.password
+      user.password,
     );
     if (!isOldPasswordCorrect) {
       return res.status(401).json({

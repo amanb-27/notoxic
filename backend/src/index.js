@@ -3,7 +3,6 @@ import mongoose from "mongoose";
 import cors from "cors";
 import { configDotenv } from "dotenv";
 import userRouter from "./routes/userRoute.js";
-import paymentRouter from "./routes/paymentRoute.js";
 configDotenv();
 const app = express();
 const PORT = process.env.PORT || 5555;
@@ -11,7 +10,6 @@ const PORT = process.env.PORT || 5555;
 
 app.use(cors());
 
-app.use("/api/payment", paymentRouter); // payment router
 app.use(express.json());
 
 app.get("/", (req, res) => {
