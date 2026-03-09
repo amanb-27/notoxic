@@ -201,7 +201,10 @@ function DashboardPage() {
             <h3 className="text-sm text-gray-500">Total Credits</h3>
             <p className="text-2xl sm:text-3xl font-bold mt-2">{credits}</p>
 
-            <button className="mt-4 w-full sm:w-auto px-5 py-2 bg-black text-white rounded-xl text-sm hover:opacity-90 transition">
+            <button
+              onClick={() => navigate("/buy-credits")}
+              className="mt-4 w-full sm:w-auto px-5 py-2 bg-black text-white rounded-xl text-sm hover:opacity-90 transition"
+            >
               Buy More Credits
             </button>
           </div>

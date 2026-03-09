@@ -220,7 +220,7 @@ export default function CompleteAccount() {
             disabled={loading}
             className="
               w-full mt-7 py-3 rounded-xl text-white font-semibold text-lg
-              bg-linear-to-r from-pink-600 to-purple-600
+              bg-linear-to-r from-black to-gray-500
               hover:opacity-95 active:scale-95
               transition shadow-lg disabled:opacity-50
             "

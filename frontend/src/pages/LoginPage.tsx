@@ -130,7 +130,7 @@ export default function Login() {
         <button
           onClick={handleLogin}
           disabled={loading}
-          className="w-full py-3 rounded-xl text-white font-semibold bg-linear-to-r from-purple-600 to-pink-600 disabled:opacity-60"
+          className="w-full py-3 rounded-xl text-white font-semibold bg-linear-to-r from-black to-gray-500 disabled:opacity-60"
         >
           {loading ? "Logging in..." : "Login"}
         </button>

@@ -11,6 +11,8 @@ import DashboardPage from "./pages/DashboardPage";
 import ProtectedRoute from "./utils/ProtectedRoute";
 import ApiKeysPage from "./pages/ApiKeysPage";
 import ChangePassword from "./pages/ChangePassword";
+import LandingPage from "./pages/LandingPage";
+import BuyCreditsPage from "./pages/BuyCreditsPage";
 
 function App() {
   const location = useLocation();
@@ -98,14 +100,16 @@ function App() {
           }
         />
 
-        {/* <Route
+        <Route
           path="/buy-credits"
           element={
             <ProtectedRoute>
               <BuyCreditsPage />
             </ProtectedRoute>
           }
-        /> */}
+        />
+
+        <Route path="/" element={<LandingPage/>}/>
       </Routes>
     </>
   );

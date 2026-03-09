@@ -179,7 +179,7 @@ export default function CreateAccount() {
           <button
             onClick={handleNext}
             disabled={loading}
-            className="w-full py-3 rounded-xl text-white font-semibold bg-linear-to-r from-purple-600 to-pink-600 disabled:opacity-60"
+            className="w-full py-3 rounded-xl text-white font-semibold bg-linear-to-r from-black to-gray-500 disabled:opacity-60"
           >
             {loading ? "Please wait..." : "Next"}
           </button>
