@@ -29,6 +29,141 @@ import { generateApiKey, hashApiKey } from "../utils/apiKey.js";
  */
 export const createApiKey = async (req, res) => {
   try {
+    const { name } = req.body;
+
+    // 1️⃣ Validate input
+    if (!name || name.trim().length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "API key name is required",
+      });
+    }
+
+    const trimmedName = name.trim();
+
+    // 2️⃣ Check if user already has this key name
+    const existingKey = await ApiKey.findOne({
+      userId: req.user.userId,
+      name: trimmedName,
+    });
+
+    if (existingKey) {
+      return res.status(409).json({
+        success: false,
+        message: "You already have an API key with this name",
+      });
+    }
+
+    // 3️⃣ Generate API key
+    const rawKey = generateApiKey();
+    const keyHash = hashApiKey(rawKey);
+
+    // 4️⃣ Store hashed key
+    const apiKey = await ApiKey.create({
+      userId: req.user.userId,
+      name: trimmedName,
+      keyHash,
+      prefix: rawKey.substring(0, 12),
+    });
+
+    // 5️⃣ Send raw key only once
+    return res.status(201).json({
+      success: true,
+      message: "API key created successfully",
+      data: {
+        id: apiKey._id,
+        name: apiKey.name,
+        prefix: apiKey.prefix,
+        apiKey: rawKey,
+      },
+    });
+  } catch (error) {
+    // Handle duplicate index safety
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "API key name already exists for this user",
+      });
+    }
+
+    // Mongoose validation error
+    if (error instanceof mongoose.Error.ValidationError) {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
+    console.error("Create API Key Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+/*
+export const createApiKey = async (req, res) => {
+  try {
+    const { name } = req.body;
+
+    // 1️⃣ Validate input
+    if (!name || name.trim().length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "API key name is required",
+      });
+    }
+
+    const rawKey = generateApiKey();
+    const keyHash = hashApiKey(rawKey);
+
+    const apiKey = await ApiKey.create({
+      userId: req.user.userId,
+      name: name.trim(),
+      keyHash,
+      prefix: rawKey.substring(0, 12),
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "API key created successfully",
+      apiKey: rawKey
+      // data: {
+      //   id: apiKey._id,
+      //   name: apiKey.name,
+      //   prefix: apiKey.prefix,
+      //   apiKey: rawKey, // ⚠️ Only time raw key is returned
+      // },
+    });
+  } catch (error) {
+    // 2️⃣ Handle duplicate key error (unique name)
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "An API key with this name already exists",
+      });
+    }
+
+    // 3️⃣ Handle mongoose validation errors
+    if (error instanceof mongoose.Error.ValidationError) {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
+    // 4️⃣ Unexpected error
+    console.error("Create API Key Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+export const createApiKey = async (req, res) => {
+  try {
     const rawKey = generateApiKey();
 
     const keyHash = hashApiKey(rawKey);
@@ -50,6 +185,7 @@ export const createApiKey = async (req, res) => {
     });
   }
 };
+*/
 
 /**
  * Revoke (disable) an API key
@@ -144,8 +280,14 @@ export const listApiKeys = async (req, res) => {
       apiKeys: keys,
     });
   } catch (error) {
+    console.error("listApiKeys error:", err);
+
     return res.status(500).json({
-      message: error.message,
+      success: false,
+      message: "Internal server error",
+      ...(process.env.NODE_ENV === "development" && {
+        error: error.message,
+      }),
     });
   }
 };

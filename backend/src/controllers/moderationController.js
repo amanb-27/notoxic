@@ -1,5 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import User from "../models/userModel.js";
+import { sendNoCreditsEmail } from "../utils/sendEmail.js";
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
@@ -50,7 +51,7 @@ export const moderateText = async (req, res) => {
     const { text } = req.body;
 
     // 💰 Check credits available or not
-    const user = await User.findById(userId).select("credits name").lean();
+    const user = await User.findById(userId).select("credits email").lean();
 
     if (!user) {
       return res.status(404).json({
@@ -67,6 +68,10 @@ export const moderateText = async (req, res) => {
     }
 
     if (user.credits <= 0) {
+
+      // send email to buy credits
+      await sendNoCreditsEmail(user.email);
+
       return res.status(403).json({
         success: false,
         message: "No credits available.",

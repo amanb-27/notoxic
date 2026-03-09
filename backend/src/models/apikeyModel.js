@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const apikeySchema = new mongoose.Schema(
+const apiKeySchema = new mongoose.Schema(
   {
     userId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -10,7 +10,7 @@ const apikeySchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      unique: true,
+      trim: true,
     },
 
     keyHash: {
@@ -44,7 +44,8 @@ const apikeySchema = new mongoose.Schema(
   },
 );
 
+apiKeySchema.index({ userId: 1, name: 1 }, { unique: true });
 
-const ApiKey = mongoose.model("ApiKey", apikeySchema);
+const ApiKey = mongoose.model("ApiKey", apiKeySchema);
 
 export default ApiKey;

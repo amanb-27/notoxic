@@ -59,7 +59,6 @@ export const sendOtpEmailWithBlockIpLink = async (
     }
     console.log("OTP:", otp);
 
-
     /* ---------------- TEMPLATE ---------------- */
     const html = `
     <div style="font-family:Arial,sans-serif;background:#f4f6f8;padding:40px">
@@ -305,237 +304,48 @@ export const sendWelcomeMail = async (userEmail) => {
   return result.data;
 };
 
-export const sendProposeEmail = async (toEmail) => {
+export const sendNoCreditsEmail = async (userEmail) => {
   try {
-    /* ---------------- VALIDATION ---------------- */
-    if (!toEmail) {
-      throw new Error("Recipient email is required");
-    }
+    const response = await resend.emails.send({
+      from: "SafeGuard AI <no-reply@yourdomain.com>",
+      to: userEmail,
+      subject: "Action Required: Your Credits Have Run Out",
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto;">
+          <h2 style="color: #111;">Your Credits Have Run Out</h2>
+          <p>
+            Your moderation credits have been fully used.
+          </p>
+          <p>
+            To continue using our AI moderation API, please purchase additional credits.
+          </p>
+          <p><strong>1 Credit = 1 API Call</strong></p>
 
-    /* ---------------- TEMPLATE ---------------- */
-    const html = `
-    <div style="font-family:Arial,sans-serif;background:#f4f6f8;padding:40px">
-      <div style="max-width:520px;margin:auto;background:#fff;padding:30px;border-radius:10px;text-align:center">
+          <a 
+            href="https://yourdomain.com/billing" 
+            style="
+              display:inline-block;
+              margin-top:20px;
+              padding:12px 20px;
+              background:black;
+              color:white;
+              text-decoration:none;
+              border-radius:8px;
+            "
+          >
+            Buy Credits
+          </a>
 
-        <h2 style="color:#ec4899">💌 Someone Proposed You Secretly!</h2>
-
-        <p style="color:#555;font-size:16px;margin-top:10px">
-          Someone has secretly proposed to you on <b>Shylovr.com</b> 😍
-        </p>
-
-        <p style="color:#666;font-size:15px">
-          They also sent you a hint so you can guess who it is.
-        </p>
-
-        <a href="https://shylovr.com"
-           style="display:inline-block;margin:25px 0;
-                  padding:12px 22px;
-                  background:#ec4899;
-                  color:white;
-                  text-decoration:none;
-                  border-radius:6px;
-                  font-size:15px;
-                  font-weight:bold;">
-          View Hint
-        </a>
-
-        <hr style="margin:15px 0;border:none;border-top:1px solid #eee"/>
-        
-        <p style="font-size:12px;color:#aaa">
-          This notification was sent through Shylovr’s secure platform.
-          We only send emails triggered by real user actions — never spam.
-          Visit Shylovr to see what’s waiting for you.
-        </p>
-
-      </div>
-    </div>
-    `;
-
-    /* ---------------- SEND EMAIL ---------------- */
-    const result = await sendEmail({
-      to: toEmail,
-      subject: "Someone Proposed You Secretly on ShyLovr.com💖",
-      html,
-    });
-
-    if (!result.success) {
-      throw new Error(result.error);
-    }
-
-    return {
-      success: true,
-      message: "Proposal email sent successfully",
-      data: result.data,
-    };
-  } catch (error) {
-    console.error("Propose Mail Error:", error);
-
-    return {
-      success: false,
-      message: "Failed to send proposal email",
-      error: error.message,
-    };
-  }
-};
-
-export const sendBreakupEmail = async (toEmail, fromEmail) => {
-  try {
-    /* ---------------- VALIDATION ---------------- */
-    if (!toEmail || !fromEmail) {
-      throw new Error("Missing required parameters");
-    }
-
-    /* ---------------- TEMPLATE ---------------- */
-    const html = `
-    <div style="font-family:Arial,sans-serif;background:#f4f6f8;padding:40px">
-      <div style="max-width:520px;margin:auto;background:#fff;padding:30px;border-radius:12px;text-align:center">
-
-        <div style="font-size:40px">💔</div>
-
-        <h2 style="color:#111;margin-bottom:10px">
-          It's Time to Move On
-        </h2>
-
-        <p style="color:#555;font-size:16px">
-          Someone who was connected with you on <b>Shylovr</b> has decided to end the connection.
-        </p>
-
-        <div style="background:#f9fafb;border-radius:8px;padding:15px;margin:20px 0;font-size:14px;color:#444">
-          <b>From:</b> ${fromEmail}
+          <p style="margin-top:30px; font-size: 12px; color: gray;">
+            NoToxic AI Team
+          </p>
         </div>
-
-        <p style="color:#666;font-size:15px">
-          Don’t worry — sometimes things just don’t work out.
-          But who knows? Someone better might be waiting 😉
-        </p>
-
-        <a href="https://shylovr.com"
-           style="display:inline-block;margin:25px 0;
-                  padding:13px 24px;
-                  background:#6366f1;
-                  color:white;
-                  text-decoration:none;
-                  border-radius:999px;
-                  font-size:15px;
-                  font-weight:bold;">
-          Explore Shylovr
-        </a>
-
-        <hr style="margin:28px 0;border:none;border-top:1px solid #eee"/>
-
-        <p style="font-size:12px;color:#aaa">
-          This email was sent because of an interaction on Shylovr.
-          We never send spam and your email is never shared.
-        </p>
-
-      </div>
-    </div>
-    `;
-
-    /* ---------------- SEND EMAIL ---------------- */
-    const result = await sendEmail({
-      to: toEmail,
-      subject: "Update About Your Connection 💔",
-      html,
+      `,
     });
 
-    if (!result.success) {
-      throw new Error(result.error);
-    }
-
-    return {
-      success: true,
-      message: "Breakup email sent successfully",
-      data: result.data,
-    };
+    return response;
   } catch (error) {
-    console.error("Breakup Mail Error:", error);
-
-    return {
-      success: false,
-      message: "Failed to send breakup email",
-      error: error.message,
-    };
-  }
-};
-
-export const sendMutualProposeEmail = async (toEmail, crushName, crushEmail) => {
-  try {
-    /* ---------------- VALIDATION ---------------- */
-    if (!toEmail || !crushName) {
-      throw new Error("Missing required parameters");
-    }
-
-    /* ---------------- TEMPLATE ---------------- */
-    const html = `
-    <div style="font-family:Arial,sans-serif;background:#f4f6f8;padding:40px">
-      <div style="max-width:520px;margin:auto;background:#fff;padding:30px;border-radius:12px;text-align:center">
-
-        <div style="font-size:42px">🎉💖</div>
-
-        <h2 style="color:#111;margin-bottom:10px">
-          It's a Match!
-        </h2>
-
-        <p style="color:#555;font-size:16px">
-          Congratulations! Your crush <b>${crushName}</b>(${crushEmail}) secretly proposed you too 😍
-        </p>
-
-        <p style="color:#666;font-size:15px;margin-top:12px">
-          Not only that — they also sent you a heartfelt message.
-        </p>
-
-        <a href="https://shylovr.com"
-           style="display:inline-block;margin:26px 0;
-                  padding:14px 26px;
-                  background:linear-gradient(90deg,#ec4899,#f43f5e);
-                  color:white;
-                  text-decoration:none;
-                  border-radius:999px;
-                  font-size:16px;
-                  font-weight:bold;
-                  box-shadow:0 6px 18px rgba(236,72,153,0.35);">
-          View Message →
-        </a>
-
-        <p style="font-size:14px;color:#888">
-          This could be the beginning of something special ✨
-        </p>
-
-        <hr style="margin:28px 0;border:none;border-top:1px solid #eee"/>
-
-        <p style="font-size:12px;color:#aaa">
-          This notification was sent because of a real interaction on Shylovr.
-          We respect your privacy and never send spam emails.
-        </p>
-
-      </div>
-    </div>
-    `;
-
-    /* ---------------- SEND EMAIL ---------------- */
-    const result = await sendEmail({
-      to: toEmail,
-      subject: `🎉 It's a Match with ${crushName}!`,
-      html,
-    });
-
-    if (!result.success) {
-      throw new Error(result.error);
-    }
-
-    return {
-      success: true,
-      message: "Mutual proposal email sent successfully",
-      data: result.data,
-    };
-  } catch (error) {
-    console.error("Mutual Proposal Mail Error:", error);
-
-    return {
-      success: false,
-      message: "Failed to send mutual proposal email",
-      error: error.message,
-    };
+    console.error("Error sending no credits email:", error);
+    throw error;
   }
 };

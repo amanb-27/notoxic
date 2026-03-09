@@ -4,6 +4,8 @@ import cors from "cors";
 import { configDotenv } from "dotenv";
 import userRouter from "./routes/userRoutes.js";
 import apiKeyRouter from "./routes/apiKeyRoutes.js";
+import { handlerGetAllCreditPlans } from "./controllers/creditsPlanController.js";
+import paymentRouter from "./routes/paymentRoute.js";
 configDotenv();
 const app = express();
 const PORT = process.env.PORT || 5555;
@@ -11,6 +13,7 @@ const PORT = process.env.PORT || 5555;
 
 app.use(cors());
 
+app.use("/api/payment", paymentRouter); // payment router
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -30,6 +33,7 @@ app.get("/health", (req, res) => {
 
 app.use("/api/users", userRouter);
 app.use("/api/keys", apiKeyRouter);
+app.get("/api/credits/plans", handlerGetAllCreditPlans);
 
 mongoose
   .connect(process.env.MONGODB_URI)
