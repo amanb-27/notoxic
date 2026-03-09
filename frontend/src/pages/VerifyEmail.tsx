@@ -223,41 +223,6 @@ export default function VerifyEmail() {
     }
   };
 
-  /*
-  const handleResend = async (): Promise<void> => {
-    if (timeLeft > 0) return;
-
-    try {
-      setError("");
-
-      const response = await fetch(`${API_URL}/users/resend-otp`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          sessionId: sessionId,
-        }),
-      });
-
-      const data= await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Something went wrong.");
-      }
-
-      if (!data.success) {
-        throw new Error(data.message || "Something went wrong.");
-      }
-
-      toast.success(data.message);
-      setExpiresAt(data.expiresAt);
-    } catch {
-      setError("Failed to resend OTP");
-    }
-  };
-  */
-
   return (
     <>
       <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-purple-50 via-white to-pink-50 px-4">
@@ -319,7 +284,7 @@ export default function VerifyEmail() {
               text-white
               font-semibold
               text-lg
-              bg-linear-to-r from-purple-600 to-pink-500
+              bg-linear-to-r from-black to-gray-500
               hover:opacity-95
               active:scale-95
               transition
@@ -350,46 +315,6 @@ export default function VerifyEmail() {
           </div>
         </div>
       </div>
-
-      {/* <div className="min-h-screen flex items-center justify-center from-blue-50 to-purple-50 px-4">
-        <div className="w-full max-w-md bg-white shadow-xl rounded-2xl p-8">
-          <h1 className="text-2xl font-bold text-center mb-6">Verify Email</h1>
-
-          <input
-            value={otp}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              setOtp(e.target.value)
-            }
-            className="w-full border rounded-xl px-4 py-3 text-center text-lg tracking-widest focus:ring-2 focus:ring-purple-500 outline-none"
-            placeholder="Enter OTP"
-          />
-
-          {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
-
-          <button
-            onClick={handleVerify}
-            disabled={loading}
-            className="w-full mt-6 py-3 rounded-xl text-white font-semibold bg-black disabled:opacity-60"
-          >
-            {loading ? "Verifying..." : "Verify Now"}
-          </button>
-
-          <div className="text-center mt-4 text-sm">
-            {timeLeft > 0 ? (
-              <span className="text-gray-500">
-                Resend OTP in {formatTime(timeLeft)}
-              </span>
-            ) : (
-              <button
-                onClick={handleResend}
-                className="text-purple-600 font-semibold"
-              >
-                Resend OTP
-              </button>
-            )}
-          </div>
-        </div>
-      </div> */}
     </>
   );
 }
